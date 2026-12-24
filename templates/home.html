@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6">
+        <span class="eyebrow">Computer Vision · YOLOv8</span>
+        <h1 class="hero-title">Know every open<br>space, in real time.</h1>
+        <p class="hero-sub">
+          SlotSense watches a live parking feed and marks every space as free or filled
+          the instant a vehicle appears &mdash; no sensors under the asphalt, just a camera and a model.
+        </p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg px-4">Open Dashboard</a>
+          <a href="{{ url_for('about') }}" class="btn btn-outline-light btn-lg px-4">How it works</a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-panel">
+          <img src="{{ url_for('static', filename='img/ROI_Reference.png') }}" alt="Mapped parking slots reference" class="hero-img">
+          <div class="hero-panel-caption">Each polygon is one mapped parking slot</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon">01</div>
+          <h3>Detect</h3>
+          <p>A YOLOv8 model scans every frame of the parking lot feed for cars and people.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon">02</div>
+          <h3>Match</h3>
+          <p>Each detection is checked against predefined slot polygons to see which space it lands in.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon">03</div>
+          <h3>Report</h3>
+          <p>Occupied and free counts update live on the dashboard, straight from the video feed.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

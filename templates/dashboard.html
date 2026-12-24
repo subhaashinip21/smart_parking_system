@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<section class="section pt-4">
+  <div class="container">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-3">
+      <div>
+        <span class="eyebrow">Live feed</span>
+        <h1 class="page-title">Parking Dashboard</h1>
+      </div>
+      <span class="live-badge"><span class="live-dot"></span>Detecting live</span>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-sm-4">
+        <div class="stat-card stat-total">
+          <div class="stat-label">Total Slots</div>
+          <div class="stat-value" id="stat-total">&mdash;</div>
+        </div>
+      </div>
+      <div class="col-sm-4">
+        <div class="stat-card stat-available">
+          <div class="stat-label">Available Slots</div>
+          <div class="stat-value" id="stat-available">&mdash;</div>
+        </div>
+      </div>
+      <div class="col-sm-4">
+        <div class="stat-card stat-occupied">
+          <div class="stat-label">Occupied Slots</div>
+          <div class="stat-value" id="stat-occupied">&mdash;</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="video-panel">
+      <div class="video-panel-head">
+        <span class="video-dot"></span>
+        <span>parking_space.mp4 &middot; detection overlay</span>
+      </div>
+      <div class="video-frame">
+        <img src="{{ url_for('video_feed') }}" alt="Live parking detection feed" class="video-stream">
+      </div>
+    </div>
+
+    <p class="text-muted-2 mt-3 mb-0 small">
+      Green polygons mark occupied spaces, red/blue polygons mark free ones &mdash; drawn directly by the original detection engine.
+    </p>
+
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  async function refreshStats() {
+    try {
+      const res = await fetch("{{ url_for('api_stats') }}");
+      const data = await res.json();
+      document.getElementById("stat-total").textContent = data.total;
+      document.getElementById("stat-available").textContent = data.available;
+      document.getElementById("stat-occupied").textContent = data.occupied;
+    } catch (err) {
+      // keep last known values if a poll fails
+    }
+  }
+  refreshStats();
+  setInterval(refreshStats, 1500);
+</script>
+{% endblock %}

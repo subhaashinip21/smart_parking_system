@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+
+{% block content %}
+
+<section class="section pt-4">
+  <div class="container">
+    <span class="eyebrow">About the project</span>
+    <h1 class="page-title mb-4">Smart Parking, explained</h1>
+
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <p class="lead-text">
+          This project uses <strong>YOLOv8n</strong> to detect vehicles in a parking lot video
+          and figures out which of the mapped parking spaces are occupied, in real time.
+        </p>
+        <p>
+          Every parking space in the lot was hand-mapped as a four-point polygon, saved once and
+          reused for every frame. For each video frame, the detector finds every car (and person)
+          in the scene, takes the center point of each detection, and checks which polygon &mdash;
+          if any &mdash; that point falls inside. A slot with a detection inside it is marked
+          occupied; everything else counts as available.
+        </p>
+        <p>
+          This web app is a UI layer only. The detection pipeline itself
+          &mdash; the YOLOv8 inference call, the polygon occupancy test, and the slot counting &mdash;
+          is untouched from the original project.
+        </p>
+
+        <div class="about-stack mt-4">
+          <div class="about-stack-item">
+            <span class="stack-tag">Model</span>
+            <span>YOLOv8n (Ultralytics)</span>
+          </div>
+          <div class="about-stack-item">
+            <span class="stack-tag">Vision</span>
+            <span>OpenCV</span>
+          </div>
+          <div class="about-stack-item">
+            <span class="stack-tag">Web</span>
+            <span>Flask + Bootstrap 5</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="hero-panel">
+          <img src="{{ url_for('static', filename='img/ROI_Reference.png') }}" alt="Slot polygon reference image" class="hero-img">
+          <div class="hero-panel-caption">Reference frame used to draw the 18 slot polygons</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
